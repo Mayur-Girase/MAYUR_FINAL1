@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "Represents an engineering project at a specific plant.",
+      "type": "object",
+      "properties": {
+        "plantName": { "type": "string", "description": "Name of the plant (e.g., MP01, MP02)." },
+        "department": { "type": "string", "description": "Department executing the project (e.g., Mechanical, Electrical)." },
+        "responsibleManager": { "type": "string", "description": "Manager in charge." },
+        "vendorId": { "type": "string", "description": "ID of the vendor/contractor." },
+        "projectName": { "type": "string", "description": "Name of the project." },
+        "plannedStartDate": { "type": "string", "format": "date", "description": "ISO date string." },
+        "plannedEndDate": { "type": "string", "format": "date", "description": "ISO date string." },
+        "actualStartDate": { "type": "string", "format": "date" },
+        "actualEndDate": { "type": "string", "format": "date" },
+        "plannedWorkers": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Not Started", "In Progress", "On Hold", "Completed"] },
+        "category": { "type": "string", "enum": ["Minor", "Major", "Critical"] },
+        "delayReasons": { "type": "array", "items": { "type": "string" } },
+        "photos": { "type": "array", "items": { "type": "object", "properties": { "before": { "type": "string" }, "after": { "type": "string" } } } }
+      },
+      "required": ["plantName", "department", "projectName", "plannedStartDate", "plannedEndDate", "status"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Daily attendance record for a project and vendor.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "projectId": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "plannedWorkers": { "type": "integer" },
+        "actualWorkers": { "type": "integer" },
+        "punctualityScore": { "type": "number", "description": "Score from 0 to 100." }
+      },
+      "required": ["date", "projectId", "vendorId", "plannedWorkers", "actualWorkers"]
+    },
+    "Vendor": {
+      "title": "Vendor",
+      "description": "Contractor or vendor providing manpower.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Material": {
+      "title": "Material",
+      "description": "Material delivery tracking for a project.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "item": { "type": "string" },
+        "plannedDeliveryDate": { "type": "string", "format": "date" },
+        "actualDeliveryDate": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["On Time", "Delayed"] }
+      },
+      "required": ["projectId", "item", "plannedDeliveryDate"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Application user.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "manager"] },
+        "displayName": { "type": "string" }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": { "schema": "Project", "description": "Project documents." },
+    "/attendance/{attendanceId}": { "schema": "Attendance", "description": "Attendance records." },
+    "/vendors/{vendorId}": { "schema": "Vendor", "description": "Vendor documents." },
+    "/materials/{materialId}": { "schema": "Material", "description": "Material tracking documents." },
+    "/users/{userId}": { "schema": "User", "description": "User profiles." }
+  }
+}
